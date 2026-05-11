@@ -1,0 +1,15 @@
+name: 'Server Health Check'
+description: 'Run openclaw-doctor diagnostics and generate health report'
+author: 'Yiheyuan'
+branding:
+  icon: 'activity'
+  color: 'green'
+inputs:
+  report-format:
+    description: 'Output format (terminal/json)'
+    default: 'terminal'
+runs:
+  using: 'composite'
+  steps:
+    - run: npx openclaw-doctor
+      shell: bash
